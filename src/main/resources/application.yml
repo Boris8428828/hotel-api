@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: hotel-api
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;INIT=CREATE SCHEMA IF NOT EXISTS PUBLIC
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+      hibernate:
+        ddl-auto: create-drop
+      database-platform: org.hibernate.dialect.H2Dialect
+      show-sql: true
+      properties:
+        hibernate:
+          format_sql: true
+          hbm2ddl.auto: create-drop
+  liquibase:
+      enabled: true
+      change-log: classpath:db/changelog/db.changelog-master.xml
+  sql:
+      init:
+        mode: never
+
+data:
+  initializer:
+    enabled: false
+
+server:
+  port: 8092
+  servlet:
+    context-path: /property-view
+
+logging:
+  level:
+    com.hotel.api: WARN
+    org.hibernate.SQL: WARN
+    org.springframework.web: INFO
+    org.springdoc: WARN
